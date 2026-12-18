@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robotorchan-twin"
+version = "0.1.0.dev0"
+description = "Physics-based virtual experiments for rotating machinery"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "ross-rotordynamics>=2.3,<2.4",
+    "plotly<7", # ROSS 2.3 registers the removed scattermapbox template.
+]
+
+[project.optional-dependencies]
+viewer = ["pyvista>=0.46,<0.50", "vtk>=9.5,<10"]
+test = ["pytest>=8", "ruff>=0.11"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
