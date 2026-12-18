@@ -1,10 +1,10 @@
 # robotorchan-twin
 
 A physics-based virtual vibration laboratory for rotating machinery.
-The Phase 1 prototype simulates the response of a ROSS rotor to a known force
-and measures ideal transverse acceleration at a selected shaft node.
+Configure a ROSS rotor, run time and frequency response analyses at a fixed
+shaft speed, and measure ideal transverse acceleration at a selected shaft node.
 
-## Run the prototype
+## Run a virtual vibration measurement
 
 Use Python 3.11 or later. From the repository root:
 
@@ -26,6 +26,46 @@ Rotate or zoom the scene with the mouse. Right-click an orange marker to
 simulate that node and write its waveform to the selected CSV path. Picking
 another node replaces the same CSV. The markers select shaft-center node IDs.
 The blue disk glyph shows its station schematically.
+
+Use `--rpm`, `--force-hz` and `--force-n` to vary rotation and excitation independently.
+For example, `python examples/vibration.py --rpm 2400 --force-hz 43 --force-n 2`
+runs the same equipment with a 43 Hz, 2 N force at 2,400 rpm.
+
+## Configure a rotor and calculate its response
+
+```python
+import numpy as np
+
+from robotorchan_twin import (
+    create_equipment,
+    frequency_response,
+    harmonic_force,
+    shaft_dof,
+    time_response,
+)
+
+rotor = create_equipment(shaft_length_m=1.0, shaft_outer_diameter_m=0.05)
+time_s = np.arange(10_000) / 5_000
+force = harmonic_force(rotor, time_s, node=2, direction="x", frequency_hz=43, amplitude_n=2)
+run = time_response(rotor, 1800, time_s, force)
+acceleration_m_s2 = run.acceleration[:, shaft_dof(rotor, 0, "x")]
+
+frf = frequency_response(
+    rotor,
+    1800,
+    np.linspace(10, 90, 81),
+    force_node=2,
+    force_direction="x",
+    response_node=0,
+    response_direction="x",
+)
+acceleration_gain = np.abs(frf.acceleration_per_n)
+```
+
+The template returns a native `ross.Rotor`. Pass ROSS materials, disks or bearings
+to customize equipment, or pass your own rotor directly to the response functions.
+The [Phase 2 notes](docs/phase-2.md) describe units, settings, supported conditions
+and the reference comparisons.
 
 ## Development
 
