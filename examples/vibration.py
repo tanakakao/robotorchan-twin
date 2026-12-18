@@ -4,7 +4,7 @@ import argparse
 
 import numpy as np
 
-from robotorchan_twin import create_equipment, harmonic_force, shaft_dof, time_response
+from robotorchan_twin import Sensor, create_equipment, harmonic_force, measure, time_response
 
 
 def main() -> None:
@@ -25,8 +25,9 @@ def main() -> None:
     )
     response = time_response(rotor, args.rpm, time_s, force)
 
-    def measure(node: int) -> None:
-        values = response.acceleration[:, shaft_dof(rotor, node, args.direction)]
+    def export_node(node: int) -> None:
+        sensor = Sensor("vibration", node, args.direction)
+        values = measure(rotor, response, [sensor])["vibration"].values[:, 0]
         print(f"Node {node}, {args.direction}: RMS {np.sqrt(np.mean(values**2)):.6g} m/s²")
         np.savetxt(
             args.csv,
@@ -39,9 +40,9 @@ def main() -> None:
     if args.pick:
         from robotorchan_twin.viewer import rotor_view
 
-        rotor_view(rotor, measure).show()
+        rotor_view(rotor, export_node).show()
     else:
-        measure(args.node)
+        export_node(args.node)
 
 
 if __name__ == "__main__":

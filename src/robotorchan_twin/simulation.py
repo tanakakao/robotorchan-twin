@@ -40,14 +40,16 @@ class FrequencyResponse:
 
 
 def shaft_dof(rotor: ross.Rotor, node: int, direction: str) -> int:
-    """Resolve a ROSS shaft node's transverse translation to a system index."""
+    """Resolve a ROSS shaft node's translation to a system index."""
     node = index(node)
-    if direction not in ("x", "y"):
-        raise ValueError("direction must be x or y")
+    if direction not in ("x", "y", "z"):
+        raise ValueError("direction must be x, y or z")
     key = f"{direction}_{node}"
     for element in rotor.shaft_elements:
         if key in element.dof_global_index:
             return element.dof_global_index[key]
+    if node in rotor.nodes:
+        raise ValueError(f"shaft node {node} has no {direction!r} translation DOF")
     raise ValueError(f"unknown shaft node {node}")
 
 
@@ -79,6 +81,8 @@ def harmonic_force(
     phase_rad: float = 0.0,
 ) -> np.ndarray:
     """Sample a transverse cosine force in N into a ROSS generalized force array."""
+    if direction not in ("x", "y"):
+        raise ValueError("force direction must be x or y")
     dof = shaft_dof(rotor, node, direction)
     time_s = _time_grid(time_s)
     if not np.isfinite((frequency_hz, amplitude_n, phase_rad)).all() or amplitude_n < 0:
@@ -147,6 +151,8 @@ def frequency_response(
         or np.any(frequencies <= 0)
     ):
         raise ValueError("frequency_hz must be a nonempty 1-D array of positive frequencies")
+    if force_direction not in ("x", "y") or response_direction not in ("x", "y"):
+        raise ValueError("force and response directions must be x or y")
     drive = shaft_dof(rotor, force_node, force_direction)
     output = shaft_dof(rotor, response_node, response_direction)
     with warnings.catch_warnings():
