@@ -22,5 +22,7 @@ def acceleration(
     direction: str,
 ) -> np.ndarray:
     """Compute ideal acceleration in m/s² at a transverse shaft DOF."""
+    if direction not in ("x", "y"):
+        raise ValueError("direction must be x or y")
     dof = shaft_dof(rotor, node, direction)
     return time_response(rotor, rpm, time_s, force).acceleration[:, dof]

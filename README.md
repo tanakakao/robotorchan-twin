@@ -67,6 +67,23 @@ to customize equipment, or pass your own rotor directly to the response function
 The [Phase 2 notes](docs/phase-2.md) describe units, settings, supported conditions
 and the reference comparisons.
 
+## Measure with multiple virtual sensors
+
+```python
+from robotorchan_twin import Sensor, measure, write_measurements_csv
+
+sensors = [
+    Sensor("disk", 2, ("x", "y", "z"), noise_std=0.001),
+    Sensor("support-end", 0, "x", "velocity", sampling_rate_hz=2000),
+]
+measurements = measure(rotor, run, sensors, seed=42)
+write_measurements_csv(measurements, "measurements.csv")
+```
+
+Run the complete example with `python examples/virtual_sensors.py`.
+The [Phase 3 notes](docs/phase-3.md) describe coordinate mapping, sampling and
+measurement units.
+
 ## Development
 
 ```bash
