@@ -95,6 +95,17 @@ unbalanced, misaligned, and changed-support vibration measurements.
 The [Phase 4 notes](docs/phase-4.md) describe the fault models and the
 measurement, label, and replay files.
 
+## Open the 3D laboratory
+
+```bash
+python -m pip install ".[lab]"
+python -m robotorchan_twin.lab
+```
+
+Use the desktop window to configure equipment, place sensors at shaft nodes,
+run a fault scenario, inspect waveforms and FFTs, and save the experiment.
+See the [Phase 5 guide](docs/phase-5.md) for the controls and desktop requirements.
+
 ## Development
 
 ```bash
