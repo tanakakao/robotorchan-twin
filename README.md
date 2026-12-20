@@ -117,6 +117,16 @@ Compare calibrated MAD, Isolation Forest, PCA and GP-based monitoring on
 held-out simulated vibration runs. See the [Phase 6 guide](docs/phase-6.md)
 for the split, event metrics and measured example results.
 
+## Compare sensor placements
+
+Use the [Phase 7 guide](docs/phase-7.md) to install the pinned CPU dependencies
+and run the script or the [sensor placement notebook](examples/sensor_placement.ipynb).
+The example compares single and paired sensors under a common search budget,
+then assesses the selected layouts on held-out fault runs.
+
+See the [API reference](docs/api-reference.md) for the public Python interfaces
+and the [release notes](docs/release-0.1.0.md) for package scope.
+
 ## Development
 
 ```bash

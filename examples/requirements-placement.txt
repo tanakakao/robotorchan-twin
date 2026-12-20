@@ -1,0 +1,6 @@
+-r requirements-monitoring.txt
+robotorchan @ https://codeload.github.com/tanakakao/robotorchan/tar.gz/1b8be99b1cd5223c07517bc96d25c170786dbd0c
+nbclient>=0.10
+nbformat>=5.10
+ipykernel>=6
+matplotlib>=3.8,<4

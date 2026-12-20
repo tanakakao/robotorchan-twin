@@ -3,6 +3,7 @@
 from .equipment import create_equipment
 from .experiments import Experiment, ExperimentResult, OperatingCondition, run_batch
 from .faults import MisalignmentFault, SupportChangeFault, UnbalanceFault
+from .placement import LayoutTrial, search_sensor_layouts
 from .sensors import (
     Measurement,
     Sensor,
@@ -24,6 +25,7 @@ __all__ = [
     "Experiment",
     "ExperimentResult",
     "FrequencyResponse",
+    "LayoutTrial",
     "Measurement",
     "MisalignmentFault",
     "OperatingCondition",
@@ -36,6 +38,7 @@ __all__ = [
     "harmonic_force",
     "measure",
     "run_batch",
+    "search_sensor_layouts",
     "shaft_dof",
     "shaft_node_at",
     "shaft_node_position",

@@ -122,9 +122,20 @@ def _split_windows(splits, sensor_id, axis, window_samples, segment_length, band
     return split_data
 
 
-def _fit_scorers(reference, rpm):
-    from robotorchan_anomaly import MADDetector, gaussian_observation_score, pca_scores
+def _fit_pca_score(normalized, scaler):
+    from robotorchan_anomaly import pca_scores
     from sklearn.decomposition import PCA
+
+    pca = PCA(n_components=min(2, len(normalized) - 1, normalized.shape[1] - 1)).fit(normalized)
+
+    def pca_score(values, _rpm):
+        return pca_scores(pca, scaler.transform(values))[1]
+
+    return pca_score
+
+
+def _fit_scorers(reference, rpm):
+    from robotorchan_anomaly import MADDetector, gaussian_observation_score
     from sklearn.ensemble import IsolationForest
     from sklearn.gaussian_process import GaussianProcessRegressor
     from sklearn.gaussian_process.kernels import RBF, WhiteKernel
@@ -134,7 +145,7 @@ def _fit_scorers(reference, rpm):
     normalized = scaler.transform(reference)
     mad = MADDetector(scale_floor=1e-8).fit(normalized)
     isolation = IsolationForest(n_estimators=64, random_state=0, n_jobs=1).fit(normalized)
-    pca = PCA(n_components=min(2, len(reference) - 1, reference.shape[1] - 1)).fit(normalized)
+    pca_score = _fit_pca_score(normalized, scaler)
     gp = GaussianProcessRegressor(
         kernel=RBF(0.4) + WhiteKernel(0.05), optimizer=None, normalize_y=True
     ).fit(np.asarray(rpm)[:, None] / 1000, reference[:, 0])
@@ -144,9 +155,6 @@ def _fit_scorers(reference, rpm):
 
     def isolation_score(values, _rpm):
         return -isolation.score_samples(scaler.transform(values))
-
-    def pca_score(values, _rpm):
-        return pca_scores(pca, scaler.transform(values))[1]
 
     def gp_score(values, operating_rpm):
         mean, std = gp.predict(np.asarray(operating_rpm)[:, None] / 1000, return_std=True)

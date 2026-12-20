@@ -20,13 +20,8 @@ from robotorchan_twin import (
 from robotorchan_twin.monitoring import compare_detectors
 
 
-def build_runs(seed: int):
+def make_simulator(seed, rotor, sensors):
     rng = np.random.default_rng(seed)
-    rotor = create_equipment()
-    sensors = (
-        Sensor("support", 0, noise_std=0.002),
-        Sensor("disk", 2, noise_std=0.002),
-    )
     duration = 1.6
 
     def simulate(name, rpm, fault=None):
@@ -44,22 +39,38 @@ def build_runs(seed: int):
         run = Experiment(rotor, sensors, condition, () if fault is None else (fault,))
         return run.run(duration, force=force, scenario_id=name, seed=int(rng.integers(2**32)))
 
-    train = [simulate(f"train-{i:02}", rpm) for i, rpm in enumerate(np.linspace(1500, 2200, 16))]
-    calibration = [
-        simulate(f"cal-{i:02}", rpm) for i, rpm in enumerate(np.linspace(1520, 2180, 24))
-    ]
+    return simulate
+
+
+def evaluation_cases(simulate, speeds, severity_scales, *, prefix="test"):
     evaluation = []
-    for rpm in (1650, 2100):
-        evaluation.append((simulate(f"test-{rpm}-normal", rpm), "normal", "none"))
-        for severity, scale in (("low", 0.2), ("high", 1.0)):
+    for rpm in speeds:
+        evaluation.append((simulate(f"{prefix}-{rpm}-normal", rpm), "normal", "none"))
+        for severity, scale in severity_scales:
             faults = {
                 "unbalance": UnbalanceFault(2, 2e-4 * scale, 0.64, 1.28),
                 "misalignment": MisalignmentFault(1, 4e-4 * scale, 4e4, 0.64, 1.28),
                 "support": SupportChangeFault(0, 1 - 0.7 * scale, 1 - 0.5 * scale, 0.64, 1.28),
             }
             for name, fault in faults.items():
-                scenario_id = f"test-{rpm}-{name}-{severity}"
+                scenario_id = f"{prefix}-{rpm}-{name}-{severity}"
                 evaluation.append((simulate(scenario_id, rpm, fault), name, severity))
+    return evaluation
+
+
+def build_runs(seed: int, rotor=None, sensors=None):
+    rotor = create_equipment() if rotor is None else rotor
+    if sensors is None:
+        sensors = (
+            Sensor("support", 0, noise_std=0.002),
+            Sensor("disk", 2, noise_std=0.002),
+        )
+    simulate = make_simulator(seed, rotor, sensors)
+    train = [simulate(f"train-{i:02}", rpm) for i, rpm in enumerate(np.linspace(1500, 2200, 16))]
+    calibration = [
+        simulate(f"cal-{i:02}", rpm) for i, rpm in enumerate(np.linspace(1520, 2180, 24))
+    ]
+    evaluation = evaluation_cases(simulate, (1650, 2100), (("low", 0.2), ("high", 1.0)))
     return train, calibration, evaluation
 
 

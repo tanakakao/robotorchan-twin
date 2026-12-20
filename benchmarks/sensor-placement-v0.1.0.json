@@ -1,0 +1,1146 @@
+[
+  {
+    "method": "bayesian",
+    "sensor_count": 1,
+    "seed": 7,
+    "layout": [
+      [
+        3,
+        "x"
+      ]
+    ],
+    "design": {
+      "utility": 0.7840208333333334,
+      "detected": 10,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "holdout": {
+      "utility": 0.7058854166666667,
+      "detected": 9,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "trials": [
+      {
+        "layout": [
+          [
+            4,
+            "x"
+          ]
+        ],
+        "utility": 0.7483065476190477
+      },
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ]
+        ],
+        "utility": 0.712592261904762
+      },
+      {
+        "layout": [
+          [
+            3,
+            "x"
+          ]
+        ],
+        "utility": 0.7840208333333334
+      },
+      {
+        "layout": [
+          [
+            2,
+            "x"
+          ]
+        ],
+        "utility": 0.7058854166666667
+      },
+      {
+        "layout": [
+          [
+            3,
+            "y"
+          ]
+        ],
+        "utility": 0.7813541666666667
+      }
+    ]
+  },
+  {
+    "method": "random",
+    "sensor_count": 1,
+    "seed": 7,
+    "layout": [
+      [
+        3,
+        "y"
+      ]
+    ],
+    "design": {
+      "utility": 0.7813541666666667,
+      "detected": 10,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "holdout": {
+      "utility": 0.5893690476190476,
+      "detected": 8,
+      "faults": 12,
+      "false_alarms": 1,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "trials": [
+      {
+        "layout": [
+          [
+            4,
+            "x"
+          ]
+        ],
+        "utility": 0.7483065476190477
+      },
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ]
+        ],
+        "utility": 0.712592261904762
+      },
+      {
+        "layout": [
+          [
+            3,
+            "y"
+          ]
+        ],
+        "utility": 0.7813541666666667
+      },
+      {
+        "layout": [
+          [
+            0,
+            "y"
+          ]
+        ],
+        "utility": 0.62775
+      },
+      {
+        "layout": [
+          [
+            1,
+            "y"
+          ]
+        ],
+        "utility": 0.6978854166666667
+      }
+    ]
+  },
+  {
+    "method": "bayesian",
+    "sensor_count": 1,
+    "seed": 19,
+    "layout": [
+      [
+        4,
+        "y"
+      ]
+    ],
+    "design": {
+      "utility": 0.7840208333333334,
+      "detected": 10,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "holdout": {
+      "utility": 0.6397901785714286,
+      "detected": 9,
+      "faults": 12,
+      "false_alarms": 2,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "trials": [
+      {
+        "layout": [
+          [
+            2,
+            "y"
+          ]
+        ],
+        "utility": 0.47818601190476195
+      },
+      {
+        "layout": [
+          [
+            3,
+            "y"
+          ]
+        ],
+        "utility": 0.7813541666666667
+      },
+      {
+        "layout": [
+          [
+            4,
+            "y"
+          ]
+        ],
+        "utility": 0.7840208333333334
+      },
+      {
+        "layout": [
+          [
+            4,
+            "x"
+          ]
+        ],
+        "utility": 0.7483065476190477
+      },
+      {
+        "layout": [
+          [
+            3,
+            "x"
+          ]
+        ],
+        "utility": 0.7840208333333334
+      }
+    ]
+  },
+  {
+    "method": "random",
+    "sensor_count": 1,
+    "seed": 19,
+    "layout": [
+      [
+        4,
+        "y"
+      ]
+    ],
+    "design": {
+      "utility": 0.7840208333333334,
+      "detected": 10,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "holdout": {
+      "utility": 0.6397901785714286,
+      "detected": 9,
+      "faults": 12,
+      "false_alarms": 2,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "trials": [
+      {
+        "layout": [
+          [
+            2,
+            "y"
+          ]
+        ],
+        "utility": 0.47818601190476195
+      },
+      {
+        "layout": [
+          [
+            3,
+            "y"
+          ]
+        ],
+        "utility": 0.7813541666666667
+      },
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ]
+        ],
+        "utility": 0.712592261904762
+      },
+      {
+        "layout": [
+          [
+            4,
+            "y"
+          ]
+        ],
+        "utility": 0.7840208333333334
+      },
+      {
+        "layout": [
+          [
+            1,
+            "x"
+          ]
+        ],
+        "utility": 0.7760208333333334
+      }
+    ]
+  },
+  {
+    "method": "bayesian",
+    "sensor_count": 1,
+    "seed": 41,
+    "layout": [
+      [
+        4,
+        "y"
+      ]
+    ],
+    "design": {
+      "utility": 0.7840208333333334,
+      "detected": 10,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "holdout": {
+      "utility": 0.6397901785714286,
+      "detected": 9,
+      "faults": 12,
+      "false_alarms": 2,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "trials": [
+      {
+        "layout": [
+          [
+            0,
+            "y"
+          ]
+        ],
+        "utility": 0.62775
+      },
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ]
+        ],
+        "utility": 0.712592261904762
+      },
+      {
+        "layout": [
+          [
+            2,
+            "x"
+          ]
+        ],
+        "utility": 0.7058854166666667
+      },
+      {
+        "layout": [
+          [
+            4,
+            "x"
+          ]
+        ],
+        "utility": 0.7483065476190477
+      },
+      {
+        "layout": [
+          [
+            4,
+            "y"
+          ]
+        ],
+        "utility": 0.7840208333333334
+      }
+    ]
+  },
+  {
+    "method": "random",
+    "sensor_count": 1,
+    "seed": 41,
+    "layout": [
+      [
+        1,
+        "x"
+      ]
+    ],
+    "design": {
+      "utility": 0.7760208333333334,
+      "detected": 10,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "holdout": {
+      "utility": 0.7005520833333333,
+      "detected": 9,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "trials": [
+      {
+        "layout": [
+          [
+            0,
+            "y"
+          ]
+        ],
+        "utility": 0.62775
+      },
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ]
+        ],
+        "utility": 0.712592261904762
+      },
+      {
+        "layout": [
+          [
+            1,
+            "x"
+          ]
+        ],
+        "utility": 0.7760208333333334
+      },
+      {
+        "layout": [
+          [
+            1,
+            "y"
+          ]
+        ],
+        "utility": 0.6978854166666667
+      },
+      {
+        "layout": [
+          [
+            2,
+            "x"
+          ]
+        ],
+        "utility": 0.7058854166666667
+      }
+    ]
+  },
+  {
+    "method": "fixed",
+    "sensor_count": 1,
+    "seed": null,
+    "layout": [
+      [
+        2,
+        "x"
+      ]
+    ],
+    "design": {
+      "utility": 0.7058854166666667,
+      "detected": 9,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "holdout": {
+      "utility": 0.70321875,
+      "detected": 9,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "trials": [
+      {
+        "layout": [
+          [
+            2,
+            "x"
+          ]
+        ],
+        "utility": 0.7058854166666667
+      }
+    ]
+  },
+  {
+    "method": "bayesian",
+    "sensor_count": 2,
+    "seed": 7,
+    "layout": [
+      [
+        0,
+        "y"
+      ],
+      [
+        3,
+        "x"
+      ]
+    ],
+    "design": {
+      "utility": 0.8321562499999999,
+      "detected": 11,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "holdout": {
+      "utility": 0.7566875000000001,
+      "detected": 10,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "trials": [
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ],
+          [
+            3,
+            "x"
+          ]
+        ],
+        "utility": 0.7209732142857144
+      },
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ],
+          [
+            1,
+            "x"
+          ]
+        ],
+        "utility": 0.6164970238095238
+      },
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ],
+          [
+            4,
+            "x"
+          ]
+        ],
+        "utility": 0.7183065476190477
+      },
+      {
+        "layout": [
+          [
+            2,
+            "x"
+          ],
+          [
+            3,
+            "x"
+          ]
+        ],
+        "utility": 0.67321875
+      },
+      {
+        "layout": [
+          [
+            0,
+            "y"
+          ],
+          [
+            3,
+            "x"
+          ]
+        ],
+        "utility": 0.8321562499999999
+      }
+    ]
+  },
+  {
+    "method": "random",
+    "sensor_count": 2,
+    "seed": 7,
+    "layout": [
+      [
+        0,
+        "x"
+      ],
+      [
+        3,
+        "x"
+      ]
+    ],
+    "design": {
+      "utility": 0.7209732142857144,
+      "detected": 10,
+      "faults": 12,
+      "false_alarms": 1,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "holdout": {
+      "utility": 0.907625,
+      "detected": 12,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "trials": [
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ],
+          [
+            3,
+            "x"
+          ]
+        ],
+        "utility": 0.7209732142857144
+      },
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ],
+          [
+            1,
+            "x"
+          ]
+        ],
+        "utility": 0.6164970238095238
+      },
+      {
+        "layout": [
+          [
+            2,
+            "x"
+          ],
+          [
+            3,
+            "x"
+          ]
+        ],
+        "utility": 0.67321875
+      },
+      {
+        "layout": [
+          [
+            1,
+            "x"
+          ],
+          [
+            4,
+            "x"
+          ]
+        ],
+        "utility": 0.6362113095238096
+      },
+      {
+        "layout": [
+          [
+            2,
+            "x"
+          ],
+          [
+            4,
+            "x"
+          ]
+        ],
+        "utility": 0.6758854166666667
+      }
+    ]
+  },
+  {
+    "method": "bayesian",
+    "sensor_count": 2,
+    "seed": 19,
+    "layout": [
+      [
+        0,
+        "y"
+      ],
+      [
+        3,
+        "x"
+      ]
+    ],
+    "design": {
+      "utility": 0.8321562499999999,
+      "detected": 11,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "holdout": {
+      "utility": 0.7566875000000001,
+      "detected": 10,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "trials": [
+      {
+        "layout": [
+          [
+            0,
+            "y"
+          ],
+          [
+            3,
+            "x"
+          ]
+        ],
+        "utility": 0.8321562499999999
+      },
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ],
+          [
+            3,
+            "y"
+          ]
+        ],
+        "utility": 0.7513541666666667
+      },
+      {
+        "layout": [
+          [
+            2,
+            "y"
+          ],
+          [
+            4,
+            "x"
+          ]
+        ],
+        "utility": 0.5383616071428572
+      },
+      {
+        "layout": [
+          [
+            0,
+            "y"
+          ],
+          [
+            1,
+            "x"
+          ]
+        ],
+        "utility": 0.8268229166666666
+      },
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ],
+          [
+            4,
+            "x"
+          ]
+        ],
+        "utility": 0.7183065476190477
+      }
+    ]
+  },
+  {
+    "method": "random",
+    "sensor_count": 2,
+    "seed": 19,
+    "layout": [
+      [
+        0,
+        "y"
+      ],
+      [
+        3,
+        "x"
+      ]
+    ],
+    "design": {
+      "utility": 0.8321562499999999,
+      "detected": 11,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "holdout": {
+      "utility": 0.7566875000000001,
+      "detected": 10,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "trials": [
+      {
+        "layout": [
+          [
+            0,
+            "y"
+          ],
+          [
+            3,
+            "x"
+          ]
+        ],
+        "utility": 0.8321562499999999
+      },
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ],
+          [
+            3,
+            "y"
+          ]
+        ],
+        "utility": 0.7513541666666667
+      },
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ],
+          [
+            3,
+            "x"
+          ]
+        ],
+        "utility": 0.7209732142857144
+      },
+      {
+        "layout": [
+          [
+            1,
+            "y"
+          ],
+          [
+            3,
+            "x"
+          ]
+        ],
+        "utility": 0.8214895833333332
+      },
+      {
+        "layout": [
+          [
+            0,
+            "y"
+          ],
+          [
+            2,
+            "x"
+          ]
+        ],
+        "utility": 0.8268229166666666
+      }
+    ]
+  },
+  {
+    "method": "bayesian",
+    "sensor_count": 2,
+    "seed": 41,
+    "layout": [
+      [
+        3,
+        "x"
+      ],
+      [
+        4,
+        "y"
+      ]
+    ],
+    "design": {
+      "utility": 0.7607276785714285,
+      "detected": 11,
+      "faults": 12,
+      "false_alarms": 2,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "holdout": {
+      "utility": 0.7660610119047618,
+      "detected": 11,
+      "faults": 12,
+      "false_alarms": 2,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "trials": [
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ],
+          [
+            3,
+            "y"
+          ]
+        ],
+        "utility": 0.7513541666666667
+      },
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ],
+          [
+            4,
+            "y"
+          ]
+        ],
+        "utility": 0.7566875000000001
+      },
+      {
+        "layout": [
+          [
+            3,
+            "x"
+          ],
+          [
+            4,
+            "y"
+          ]
+        ],
+        "utility": 0.7607276785714285
+      },
+      {
+        "layout": [
+          [
+            3,
+            "x"
+          ],
+          [
+            4,
+            "x"
+          ]
+        ],
+        "utility": 0.68121875
+      },
+      {
+        "layout": [
+          [
+            3,
+            "y"
+          ],
+          [
+            4,
+            "y"
+          ]
+        ],
+        "utility": 0.5950833333333333
+      }
+    ]
+  },
+  {
+    "method": "random",
+    "sensor_count": 2,
+    "seed": 41,
+    "layout": [
+      [
+        3,
+        "x"
+      ],
+      [
+        4,
+        "y"
+      ]
+    ],
+    "design": {
+      "utility": 0.7607276785714285,
+      "detected": 11,
+      "faults": 12,
+      "false_alarms": 2,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "holdout": {
+      "utility": 0.7660610119047618,
+      "detected": 11,
+      "faults": 12,
+      "false_alarms": 2,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "trials": [
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ],
+          [
+            3,
+            "y"
+          ]
+        ],
+        "utility": 0.7513541666666667
+      },
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ],
+          [
+            4,
+            "y"
+          ]
+        ],
+        "utility": 0.7566875000000001
+      },
+      {
+        "layout": [
+          [
+            1,
+            "y"
+          ],
+          [
+            4,
+            "y"
+          ]
+        ],
+        "utility": 0.6705520833333333
+      },
+      {
+        "layout": [
+          [
+            0,
+            "y"
+          ],
+          [
+            1,
+            "y"
+          ]
+        ],
+        "utility": 0.6678854166666667
+      },
+      {
+        "layout": [
+          [
+            3,
+            "x"
+          ],
+          [
+            4,
+            "y"
+          ]
+        ],
+        "utility": 0.7607276785714285
+      }
+    ]
+  },
+  {
+    "method": "fixed",
+    "sensor_count": 2,
+    "seed": null,
+    "layout": [
+      [
+        0,
+        "x"
+      ],
+      [
+        4,
+        "x"
+      ]
+    ],
+    "design": {
+      "utility": 0.7183065476190477,
+      "detected": 10,
+      "faults": 12,
+      "false_alarms": 1,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "holdout": {
+      "utility": 0.9102916666666666,
+      "detected": 12,
+      "faults": 12,
+      "false_alarms": 0,
+      "duplicate_alarms": 0,
+      "normal_seconds": 5.455,
+      "median_delay_s": 0.24949999999999994
+    },
+    "trials": [
+      {
+        "layout": [
+          [
+            0,
+            "x"
+          ],
+          [
+            4,
+            "x"
+          ]
+        ],
+        "utility": 0.7183065476190477
+      }
+    ]
+  }
+]
