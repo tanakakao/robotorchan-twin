@@ -16,6 +16,11 @@ def rotor_view(
 ) -> pv.Plotter:
     """Build a scene. Right-click a marked shaft node to report its ROSS ID."""
     plotter = pv.Plotter(off_screen=off_screen)
+    _show_rotor(plotter, rotor, on_node)
+    return plotter
+
+
+def _show_rotor(plotter, rotor: ross.Rotor, on_node: Callable[[int], None]) -> pv.PolyData:
     positions = dict(zip(rotor.nodes, rotor.nodes_pos, strict=True))
 
     for element in rotor.shaft_elements:
@@ -39,6 +44,17 @@ def rotor_view(
         )
         plotter.add_mesh(mesh, color="steelblue", pickable=False)
 
+    for bearing in rotor.bearing_elements:
+        if bearing.n in positions:
+            ring = pv.Disc(
+                center=(0, 0, positions[bearing.n]),
+                normal=(0, 0, 1),
+                inner=shaft_radius * 0.95,
+                outer=shaft_radius * 1.8,
+                c_res=48,
+            )
+            plotter.add_mesh(ring, color="dimgray", pickable=False)
+
     # Display offsets are for visibility. Each marker carries its ROSS node ID.
     marker_height = 4 * shaft_radius
     nodes = pv.PolyData(np.array([(0, marker_height, z) for z in positions.values()]))
@@ -55,4 +71,4 @@ def rotor_view(
     plotter.enable_point_picking(
         picked, picker="point", use_picker=True, show_point=False, show_message=False
     )
-    return plotter
+    return nodes

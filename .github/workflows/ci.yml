@@ -32,8 +32,11 @@ jobs:
       - if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libegl1 libgl1 libegl-mesa0 libgl1-mesa-dri
-          python -m pip install ".[viewer]"
+          sudo apt-get install -y libegl1 libgl1 libegl-mesa0 libgl1-mesa-dri libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxkbcommon-x11-0 xvfb xauth
+          python -m pip install ".[lab]"
       - run: python -m ruff check .
       - run: python -m ruff format --check .
-      - run: python -m pytest -ra
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1600x1000x24" python -m pytest -ra
+      - if: runner.os == 'Windows'
+        run: python -m pytest -ra

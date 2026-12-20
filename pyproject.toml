@@ -17,8 +17,18 @@ dependencies = [
     "plotly<7", # ROSS 2.3 registers the removed scattermapbox template.
 ]
 
+[project.gui-scripts]
+robotorchan-twin-lab = "robotorchan_twin.lab:main"
+
 [project.optional-dependencies]
 viewer = ["pyvista>=0.46,<0.50", "vtk>=9.5,<10"]
+lab = [
+    "pyvista>=0.46,<0.50",
+    "vtk>=9.5,<10",
+    "pyvistaqt>=0.11,<0.15",
+    "PySide6-Essentials>=6.8,<7",
+    "matplotlib>=3.8,<4",
+]
 test = ["pytest>=8", "ruff>=0.11"]
 
 [tool.setuptools.packages.find]
