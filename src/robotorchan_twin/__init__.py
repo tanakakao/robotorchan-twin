@@ -1,6 +1,8 @@
 """Physics-based virtual experiments for rotating machinery."""
 
 from .equipment import create_equipment
+from .experiments import Experiment, ExperimentResult, OperatingCondition, run_batch
+from .faults import MisalignmentFault, SupportChangeFault, UnbalanceFault
 from .sensors import (
     Measurement,
     Sensor,
@@ -19,14 +21,21 @@ from .simulation import (
 )
 
 __all__ = [
+    "Experiment",
+    "ExperimentResult",
     "FrequencyResponse",
     "Measurement",
+    "MisalignmentFault",
+    "OperatingCondition",
     "Sensor",
+    "SupportChangeFault",
     "TimeResponse",
+    "UnbalanceFault",
     "create_equipment",
     "frequency_response",
     "harmonic_force",
     "measure",
+    "run_batch",
     "shaft_dof",
     "shaft_node_at",
     "shaft_node_position",

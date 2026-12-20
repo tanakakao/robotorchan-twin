@@ -109,15 +109,32 @@ def time_response(
     """
     omega = _angular_speed(rpm)
     time_s = _time_grid(time_s)
+    force = _force_history(rotor, time_s, force)
+    return _linear_response(rotor, omega, time_s, force)
+
+
+def _force_history(rotor: ross.Rotor, time_s: np.ndarray, force: np.ndarray) -> np.ndarray:
     if np.iscomplexobj(force):
         raise ValueError("time-domain forces must be real")
     force = np.asarray(force, dtype=float)
     if force.shape != (time_s.size, rotor.ndof) or not np.isfinite(force).all():
         raise ValueError("force must be finite and shaped (samples, rotor.ndof)")
+    return force
 
-    response = rotor.run_time_response(omega, force, time_s)
-    displacement = response.yout
-    velocity = response.xout[:, rotor.ndof :]
+
+def _linear_response(
+    rotor: ross.Rotor,
+    omega: float,
+    time_s: np.ndarray,
+    force: np.ndarray,
+    initial_state: np.ndarray | None = None,
+) -> TimeResponse:
+    if time_s.size == 1:
+        # A fault can switch at the last sample, leaving only the boundary state.
+        displacement, velocity = np.split(np.atleast_2d(initial_state), 2, axis=1)
+    else:
+        _, displacement, state = rotor.time_response(omega, force, time_s, ic=initial_state)
+        velocity = state[:, rotor.ndof :]
     mass = rotor.M(omega)
     stiffness = rotor.K(omega)
     damping = rotor.C(omega) + omega * rotor.G()
