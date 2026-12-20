@@ -106,6 +106,17 @@ Use the desktop window to configure equipment, place sensors at shaft nodes,
 run a fault scenario, inspect waveforms and FFTs, and save the experiment.
 See the [Phase 5 guide](docs/phase-5.md) for the controls and desktop requirements.
 
+## Evaluate anomaly detection
+
+```bash
+python -m pip install -r examples/requirements-monitoring.txt
+python examples/anomaly_monitoring.py --output anomaly-comparison.csv
+```
+
+Compare calibrated MAD, Isolation Forest, PCA and GP-based monitoring on
+held-out simulated vibration runs. See the [Phase 6 guide](docs/phase-6.md)
+for the split, event metrics and measured example results.
+
 ## Development
 
 ```bash
