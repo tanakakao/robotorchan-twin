@@ -35,7 +35,8 @@ jobs:
           sudo apt-get install -y xvfb xauth libegl1 libgl1 libegl-mesa0 libgl1-mesa-dri \
             libx11-xcb1 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-randr0 \
             libxcb-shape0 libxcb-shm0 libxcb-sync1 libxcb-xfixes0 libxkbcommon-x11-0
-          python -m pip install ".[lab]" -r examples/requirements-monitoring.txt
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.10.0+cpu"
+          python -m pip install ".[lab]" -r examples/requirements-placement.txt
       - run: python -m ruff check .
       - run: python -m ruff format --check .
       - if: runner.os == 'Linux'

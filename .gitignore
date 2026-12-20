@@ -8,3 +8,4 @@ dist/
 vibration.csv
 measurements.csv
 anomaly-comparison.csv
+sensor-placement.json

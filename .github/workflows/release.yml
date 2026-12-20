@@ -1,0 +1,55 @@
+name: Publish v0.1.0
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-v0.1.0
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check release eligibility
+        id: eligibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          if [ "$version" = "0.1.0" ] && ! gh release view v0.1.0 >/dev/null 2>&1; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build and validate distributions
+        if: steps.eligibility.outputs.publish == 'true'
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+          python -m pip install dist/*.whl
+          python -c 'from importlib.metadata import version; from robotorchan_twin import create_equipment; assert version("robotorchan-twin") == "0.1.0"; assert len(create_equipment().nodes) == 5'
+      - name: Publish GitHub release and attach distributions
+        if: steps.eligibility.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_COMMIT: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          gh release create v0.1.0 dist/* --target "$RELEASE_COMMIT" \
+            --title "robotorchan-twin v0.1.0" --notes-file docs/release-0.1.0.md
