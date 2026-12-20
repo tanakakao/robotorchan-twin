@@ -7,3 +7,4 @@ build/
 dist/
 vibration.csv
 measurements.csv
+anomaly-comparison.csv
