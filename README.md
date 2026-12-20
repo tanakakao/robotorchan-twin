@@ -84,6 +84,17 @@ Run the complete example with `python examples/virtual_sensors.py`.
 The [Phase 3 notes](docs/phase-3.md) describe coordinate mapping, sampling and
 measurement units.
 
+## Generate labeled fault scenarios
+
+```bash
+python examples/fault_experiments.py fault-dataset
+```
+
+The example uses one rotor and a common excitation to generate healthy,
+unbalanced, misaligned, and changed-support vibration measurements.
+The [Phase 4 notes](docs/phase-4.md) describe the fault models and the
+measurement, label, and replay files.
+
 ## Development
 
 ```bash
