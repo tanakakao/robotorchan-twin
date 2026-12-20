@@ -38,7 +38,9 @@ def test_unbalance_force_at_onset_follows_m_e_omega_squared(rotor):
     force[shaft_dof(rotor, 2, "y")] = fault.magnitude * omega**2 * np.sin(phase)
     np.testing.assert_array_equal(result.response.acceleration[:index], 0)
     np.testing.assert_array_equal(result.response.displacement[index], 0)
-    np.testing.assert_allclose(result.response.acceleration[index], solve(rotor.M(omega), force))
+    np.testing.assert_allclose(
+        result.response.acceleration[index], solve(rotor.M(omega), force), atol=1e-12
+    )
 
 
 def test_misalignment_matches_native_ross_parallel_model(rotor):

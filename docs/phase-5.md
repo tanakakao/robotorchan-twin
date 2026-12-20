@@ -11,9 +11,8 @@ python -m robotorchan_twin.lab
 
 起動コマンドとして `robotorchan-twin-lab` も利用できる。デスクトップ版は
 [PyVistaQt](https://qt.pyvista.org/) と PySide6 Essentials を使用し、ローカルにウィンドウを開く。
-LinuxではデスクトップのOpenGL環境が必要。UbuntuでQtのxcbプラグインが不足する場合は
-`libxcb-cursor0`、`libxcb-icccm4`、`libxcb-keysyms1`、`libxkbcommon-x11-0`
-をインストールする。GUIの追加依存は `lab` オプションに含まれる。
+LinuxではデスクトップのOpenGL環境が必要。UbuntuでQtのxcbプラグインが起動しない場合は、
+[QtのX11依存ライブラリ](https://doc.qt.io/qt-6/linux-requirements.html) を確認する。GUIの追加依存は `lab` オプションに含まれる。
 
 ## 実験の手順
 

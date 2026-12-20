@@ -32,11 +32,13 @@ jobs:
       - if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libegl1 libgl1 libegl-mesa0 libgl1-mesa-dri libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxkbcommon-x11-0 xvfb xauth
+          sudo apt-get install -y xvfb xauth libegl1 libgl1 libegl-mesa0 libgl1-mesa-dri \
+            libx11-xcb1 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-randr0 \
+            libxcb-shape0 libxcb-shm0 libxcb-sync1 libxcb-xfixes0 libxkbcommon-x11-0
           python -m pip install ".[lab]"
       - run: python -m ruff check .
       - run: python -m ruff format --check .
       - if: runner.os == 'Linux'
-        run: xvfb-run -a -s "-screen 0 1600x1000x24" python -m pytest -ra
+        run: xvfb-run -a -s "-screen 0 1600x1000x24" python -m pytest -ra --capture=tee-sys
       - if: runner.os == 'Windows'
         run: python -m pytest -ra
